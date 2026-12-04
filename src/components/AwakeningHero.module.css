@@ -1,0 +1,267 @@
+.runway,
+.sequence {
+  display: contents;
+}
+
+.scene {
+  min-height: 210svh;
+  background: #fff;
+  color: #141414;
+}
+
+.stage {
+  --portrait-width: min(54vw, 75svh);
+  --portrait-right: 6vw;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.portrait {
+  position: absolute;
+  inset: 0 var(--portrait-right) 0 auto;
+  width: var(--portrait-width);
+  z-index: 1;
+  overflow: hidden;
+  opacity: var(--portrait-opacity, 1);
+}
+
+.portrait img {
+  display: none;
+}
+
+.portrait video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.content {
+  z-index: 3;
+  position: absolute;
+  inset: auto auto 12% clamp(1.5rem, 8vw, 9rem);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.content p,
+.scroll {
+  font: .875rem var(--font-geist-mono), monospace;
+  color: #363636;
+}
+
+.content h1 {
+  margin: .55rem 0 1.5rem;
+  font-size: clamp(3.1rem, 8vw, 9rem);
+  font-weight: 650;
+  letter-spacing: -.085em;
+  line-height: .84;
+}
+
+.content a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid #363636;
+}
+
+.content a:focus-visible {
+  outline: 2px solid #363636;
+  outline-offset: 5px;
+}
+
+.scroll {
+  z-index: 3;
+  position: absolute;
+  right: clamp(1.5rem, 5vw, 5rem);
+  bottom: 5%;
+}
+
+@media (max-width: 640px) and (orientation: landscape) {
+  .stage {
+    --portrait-width: min(100vw, 57svh);
+    --portrait-right: max(0px, (100vw - var(--portrait-width)) / 2);
+  }
+
+  .portrait {
+    inset-block-end: 14%;
+  }
+
+  .content {
+    bottom: 9%;
+    background: #fff;
+    padding: .7rem 1rem;
+  }
+
+  .content h1 {
+    font-size: clamp(2.7rem, 12vw, 4rem);
+  }
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .stage {
+    --portrait-width: min(calc(100vw - 3rem), 47svh, 24rem);
+    display: grid;
+    grid-template-columns: var(--portrait-width);
+    justify-content: center;
+    align-content: start;
+    gap: .625rem;
+    padding-block: 1rem;
+  }
+
+  .portrait {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .content,
+  .scroll {
+    position: relative;
+    inset: auto;
+  }
+
+  .content h1 {
+    margin: .35rem 0 .3rem;
+    font-size: clamp(2rem, 10vw, 3.25rem);
+    line-height: .95;
+  }
+
+  .content h1 br {
+    display: none;
+  }
+
+  .scroll {
+    justify-self: end;
+  }
+}
+
+@media (640px < width <= 1100px) and (orientation: portrait) {
+  .stage {
+    --portrait-width: min(76vw, 49.5svh, 42rem);
+    display: grid;
+    grid-template-columns: var(--portrait-width);
+    justify-content: center;
+    align-content: start;
+    gap: clamp(.5rem, 1.4svh, 1rem);
+    padding-block: clamp(.75rem, 2svh, 1.5rem);
+  }
+
+  .portrait {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .content,
+  .scroll {
+    position: relative;
+    inset: auto;
+  }
+
+  .content h1 {
+    margin: .4rem 0 .7rem;
+    font-size: min(7vw, 7svh, 5.5rem);
+    line-height: .95;
+  }
+
+  .content h1 br {
+    display: none;
+  }
+
+  .scroll {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 1100px) and (orientation: portrait) {
+  .scene {
+    min-height: 0;
+  }
+
+  .stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    grid-template-rows: 1fr auto auto 2fr auto;
+    padding-block-end: max(clamp(1rem, 2svh, 1.5rem), calc(env(safe-area-inset-bottom) + .75rem));
+  }
+
+  .portrait {
+    grid-row: 2;
+  }
+
+  .content {
+    grid-row: 3;
+  }
+
+  .scroll {
+    grid-row: 5;
+  }
+
+  .sequence {
+    --work-overlap: 0px;
+  }
+}
+
+@media (max-width: 1100px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .runway {
+    --wake-distance: clamp(10rem, 27svh, 18rem);
+    display: block;
+  }
+
+  .runway::after {
+    content: "";
+    display: block;
+    height: var(--wake-distance);
+  }
+
+  .sequence {
+    --work-scroll-margin: calc(var(--wake-distance) * (var(--wake-progress, 0) - 1));
+    display: block;
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    min-height: 100svh;
+  }
+
+  .stage {
+    position: relative;
+  }
+
+  .portrait {
+    opacity: 1;
+  }
+
+  .portrait video {
+    display: none;
+  }
+
+  .portrait img {
+    display: block;
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
+  .scene {
+    min-height: 0;
+  }
+
+  .stage {
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+}

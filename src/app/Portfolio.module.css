@@ -1,0 +1,327 @@
+.container {
+  width: min(84%, 78rem);
+  margin-inline: auto;
+}
+
+.work,
+.about,
+.contact {
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.work {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--work-overlap, clamp(4rem, 13svh, 8rem)));
+  scroll-margin-top: var(--work-scroll-margin, 0px);
+  padding-block: clamp(2rem, 6vw, 5rem) clamp(4rem, 10vw, 9rem);
+  overflow: clip;
+  background: #101010;
+  color: #fafafa;
+}
+
+.work h2,
+.about h2,
+.contact h2 {
+  margin: 0;
+  font-size: clamp(2.65rem, 7vw, 6rem);
+  font-weight: 620;
+  line-height: .97;
+  letter-spacing: -.07em;
+}
+
+.about .container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 4vw, 4rem);
+}
+
+.projectList {
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  border-bottom: 1px solid #646464;
+}
+
+.project {
+  border-top: 1px solid #646464;
+}
+
+.project summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  padding-block: clamp(1rem, 2vw, 1.8rem);
+  cursor: pointer;
+  list-style: none;
+}
+
+.project summary::-webkit-details-marker {
+  display: none;
+}
+
+.project summary::after {
+  content: "";
+  width: .85rem;
+  height: .85rem;
+  flex: none;
+  margin-inline: .5rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.project[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.project summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.project h3 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 5rem);
+  font-weight: 580;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+.projectDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.projectVisual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 8 / 5;
+  overflow: clip;
+}
+
+.projectImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+}
+
+.helmetImage {
+  transform: translateX(-19%);
+}
+
+.vempoImage {
+  width: 43%;
+}
+
+.wheelImage {
+  width: 54%;
+  transform: translateY(-3%);
+  clip-path: ellipse(39.3% 40.5% at 50% 53.1%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .project {
+      --entry-x: -100vw;
+      animation: project-entry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    .project:nth-child(even) {
+      --entry-x: 100vw;
+    }
+
+    .project:focus-within,
+    .project[open] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes project-entry {
+  from {
+    transform: translateX(var(--entry-x));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.work p,
+.about p {
+  max-width: 47ch;
+  line-height: 1.65;
+}
+
+.work p {
+  color: #ddd;
+}
+
+.work .meta {
+  margin-top: .7rem;
+  font: .875rem/1.6 var(--font-geist-mono), monospace;
+  color: #bbb;
+}
+
+.projectDetails .meta {
+  margin-bottom: 1rem;
+}
+
+.work a,
+.contact a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
+
+.work a {
+  margin-top: .55rem;
+}
+
+.work a:focus-visible,
+.contact a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.about,
+.contact {
+  color: #181818;
+  background: #f5f5f5;
+  padding-block: clamp(3rem, 9vw, 8rem);
+}
+
+.about p + p {
+  margin-top: 1.2rem;
+}
+
+.contact {
+  padding-top: 0;
+}
+
+.contact .container {
+  padding-top: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid #a8a8a8;
+}
+
+.email {
+  margin-block: 1.2rem;
+  font-size: clamp(1rem, 3.5vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+
+.contact nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem clamp(1.25rem, 4vw, 3rem);
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: 90%;
+  }
+
+  .work {
+    --overlap: 3.25rem;
+  }
+
+  .projectDetails,
+  .about .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work {
+    margin-top: 0;
+  }
+}
+
+.workflow {
+  width: min(100%, 23rem);
+  font: .875rem/1.4 var(--font-geist-mono), monospace;
+  color: #eee;
+}
+
+.workflow figcaption {
+  margin-bottom: .9rem;
+  color: #bbb;
+}
+
+.workflowFlow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(.75rem, 3vw, 2.5rem) minmax(0, 1fr);
+  align-items: center;
+}
+
+.brief,
+.formats span {
+  border: 1px solid #787878;
+  padding: .55rem;
+  background: #171717;
+}
+
+.brief {
+  text-align: center;
+}
+
+.connector {
+  height: 1px;
+  background: #787878;
+}
+
+.formats {
+  position: relative;
+  display: grid;
+  gap: .4rem;
+  padding-left: .5rem;
+}
+
+.formats::before {
+  position: absolute;
+  inset: 17% auto 17% 0;
+  width: 1px;
+  background: #787878;
+  content: "";
+}
+
+.formats span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.formats span::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: .5rem;
+  height: 1px;
+  background: #787878;
+  content: "";
+}
+
+.formats i {
+  width: 1rem;
+  height: .6rem;
+  flex: none;
+  border: 1px solid #ddd;
+}
+
+.formats span:nth-child(2) i {
+  width: .8rem;
+  height: .8rem;
+}
+
+.formats span:nth-child(3) i {
+  width: .6rem;
+  height: 1rem;
+}

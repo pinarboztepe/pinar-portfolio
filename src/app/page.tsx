@@ -1,116 +1,134 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
-import MouseGlow from '../components/MouseGlow';
-import AboutMe from '../components/AboutMe';
-import Projects from '../components/Projects';
-import Technologies from '../components/Technologies';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGithubSquare, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import { faLocationDot, faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import AwakeningHero from "../components/AwakeningHero";
+import styles from "./Portfolio.module.css";
+
+const projects = [
+  {
+    name: "VANTA / 01",
+    stack: "Next.js · React Three Fiber · GSAP",
+    description: "I built an interactive 3D helmet configurator with a scroll-driven explainer, finish and size controls, and a demo shopping bag.",
+    href: "https://vanta.pinarboztepe.com/",
+    label: "Open live demo",
+    image: {
+      src: "/images/vanta-helmet.webp",
+      alt: "VANTA / 01 concept helmet with a dark visor",
+      className: styles.helmetImage,
+      width: 1440,
+      height: 900,
+    },
+  },
+  {
+    name: "Spin Studio",
+    stack: "Next.js · TypeScript · PostgreSQL",
+    description: "I built a platform for creating prize wheels, scratch cards and promotional campaigns, from the frontend through to the database.",
+    href: "https://spin-studio.weez.boo/",
+    label: "Visit Spin Studio",
+    image: {
+      src: "/images/spin-studio-wheel.webp",
+      alt: "Spin Studio prize wheel with six segments",
+      className: styles.wheelImage,
+      width: 826,
+      height: 802,
+    },
+  },
+  {
+    name: "Ad Studio",
+    stack: "Next.js · Tailwind CSS · Gemini",
+    description: "I built a drag-and-drop campaign builder with AI-generated copy, image and video workflows, and a real-time analytics dashboard.",
+    href: "https://coff.ai/",
+    label: "Visit Coff AI",
+    showWorkflow: true,
+  },
+  {
+    name: "Vempo",
+    stack: "HTML · CSS · JavaScript",
+    description: "A collaborative project that turns uploaded music into moving shapes. Users can customise the visuals and watch them respond to their tracks.",
+    href: "https://github.com/pinarboztepe/Vempo",
+    label: "View source on GitHub",
+    image: {
+      src: "/images/vempo.png",
+      alt: "The Vempo music visualisation interface",
+      className: styles.vempoImage,
+      width: 3024,
+      height: 1712,
+    },
+  },
+];
 
 export default function Home() {
-  const [selectedProject, setSelectedProject] = useState<string | null>(null);
-  const [showAbout, setShowAbout] = useState(false);
-  const [showTech, setShowTech] = useState(false);
-  const [showProjects, setShowProjects] = useState(false);
-
-  const projects = {
-    vempo: {
-      name: "Vempo",
-      shortDesc: "An interactive platform that turns music into synchronized visual art.",
-      fullDesc: "This pioneering platform seamlessly fuses music and visual artistry, providing a transformative canvas where sound and sight converge. Immerse yourself in the creative process as you craft and personalize dynamic, synchronized shapes that dance harmoniously with your uploaded music.",
-      image: "/images/vempo.png",
-      github: "https://github.com/pinarboztepe/Vempo"
-    },
-    sparePals: {
-      name: "Spare Pals",
-      shortDesc: "A booking platform for renting companions for daily activities and outings.",
-      fullDesc: "Spare Pals offers a unique service catering to various needs, whether for leisurely activities, daily outings, or even hospital visits. The platform provides a seamless booking system where users can check availability and select specific dates and hours needed.",
-      image: "/images/spare_pals.png",
-      github: "https://github.com/pinarboztepe/spare_pals"
-    }
-  };
-
   return (
-    <main className="min-h-screen p-4 sm:p-8 md:p-24 bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 relative flex">
-      <MouseGlow />
-      <div className="max-w-7xl mx-auto relative">
-        {/* Left Column - Profile */}
-        <section className="lg:fixed lg:w-[400px] text-left lg:top-1/2 lg:-translate-y-1/2">
-          <div className="relative w-32 h-32 md:w-48 md:h-48 mb-6 md:mb-8 mx-auto lg:mx-0">
-            <Image
-              src="/images/pinar_profile.jpg"
-              alt="Pinar Boztepe"
-              fill
-              className="rounded-full object-cover shadow-lg border-2 border-zinc-100"
-              priority
-              sizes="192px"
-            />
-          </div>
-
-          <h1 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-zinc-100 font-mono tracking-tight text-center lg:text-left">
-            Pinar Boztepe
-          </h1>
-
-          <h2 className="text-lg md:text-xl font-bold mb-2 md:mb-3 text-zinc-100 font-mono tracking-tight text-center lg:text-left">
-            Full-Stack Developer
-          </h2>
-
-          <p className="text-sm md:text-base italic mb-2 text-zinc-400 font-mono leading-relaxed text-center lg:text-left">
-            &ldquo;Coding is my kaleidoscope, revealing the depths of human expression in every pixel.&rdquo;
-          </p>
-
-          <div className="flex space-x-6 mt-4 justify-center lg:justify-start">
-            <div className="flex items-center">
-              <span className="text-zinc-100  flex items-center">
-                <FontAwesomeIcon icon={faLocationDot} size="lg" />
-                <span className="ml-2 text-base">London</span>
-              </span>
+    <>
+      <main>
+        <AwakeningHero>
+          <section id="work" aria-labelledby="work-title" className={styles.work}>
+            <div className={styles.container}>
+              <h2 id="work-title">Selected Work</h2>
+              <div className={styles.projectList}>
+                {projects.map((project) => (
+                  <details className={styles.project} key={project.name}>
+                    <summary>
+                      <h3>{project.name}</h3>
+                    </summary>
+                    <div className={styles.projectDetails}>
+                      <div>
+                        <p className={styles.meta}>{project.stack}</p>
+                        <p>{project.description}</p>
+                        <a href={project.href}>{project.label}</a>
+                      </div>
+                      {project.showWorkflow && (
+                        <div className={styles.projectVisual}>
+                          <figure className={styles.workflow}>
+                            <figcaption>Campaign workflow</figcaption>
+                            <div className={styles.workflowFlow}>
+                              <span className={styles.brief}>Campaign brief</span>
+                              <span className={styles.connector} aria-hidden="true" />
+                              <div className={styles.formats} aria-label="Output formats">
+                                <span><i aria-hidden="true" />Landscape</span>
+                                <span><i aria-hidden="true" />Square</span>
+                                <span><i aria-hidden="true" />Portrait</span>
+                              </div>
+                            </div>
+                          </figure>
+                        </div>
+                      )}
+                      {project.image && (
+                        <div className={styles.projectVisual}>
+                          <Image
+                            {...project.image}
+                            className={[styles.projectImage, project.image.className].filter(Boolean).join(" ")}
+                            sizes="(max-width: 640px) 90vw, 42vw"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </details>
+                ))}
+              </div>
             </div>
+          </section>
+        </AwakeningHero>
 
-            <a
-              href="https://github.com/pinarboztepe"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-100 hover:text-zinc-400 hover:scale-110 transition-all duration-300"
-            >
-              <FontAwesomeIcon icon={faGithubSquare} size="2x" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/pinar-boztepe"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-100 hover:text-zinc-400 hover:scale-110 transition-all duration-300"
-            >
-              <FontAwesomeIcon icon={faLinkedin} size="2x" />
-            </a>
-            <a
-              href="mailto:hello@pinarboztepe.com"
-              className="text-zinc-100 hover:text-zinc-400 hover:scale-110 transition-all duration-300"
-            >
-              <FontAwesomeIcon icon={faEnvelope} size="2x" />
-            </a>
-          </div>
-          <div className="text-zinc-100 text-sm">
-            hello@pinarboztepe.com
+        <section id="about" aria-labelledby="about-title" className={styles.about}>
+          <div className={styles.container}>
+            <h2 id="about-title">About me</h2>
+            <div>
+              <p>I’m a software developer based in London. I love the moment when a rough idea starts to take shape on screen, whether it’s a tool that makes someone’s work easier or an interaction that makes them pause and play.</p>
+              <p>Away from the keyboard, I’m usually behind a drum kit, painting, sculpting or playing sport. I notice rhythm everywhere, from a drum fill to the way a page moves as you scroll.</p>
+            </div>
           </div>
         </section>
+      </main>
 
-        {/* Right Column - Content */}
-        <section className="space-y-16 lg:ml-[600px] py-24 lg:max-w-[600px]">
-          <AboutMe showAbout={showAbout} setShowAbout={setShowAbout} />
-          <Projects
-            showProjects={showProjects}
-            setShowProjects={setShowProjects}
-            selectedProject={selectedProject}
-            setSelectedProject={setSelectedProject}
-            projects={projects}
-          />
-          <Technologies showTech={showTech} setShowTech={setShowTech} />
-        </section>
-      </div>
-    </main>
+      <footer id="contact" className={styles.contact} aria-labelledby="contact-title">
+        <div className={styles.container}>
+          <h2 id="contact-title">Get in touch</h2>
+          <a className={styles.email} href="mailto:hello@pinarboztepe.com">hello@pinarboztepe.com</a>
+          <nav aria-label="Contact and profile links">
+            <a href="https://github.com/pinarboztepe">GitHub</a>
+            <a href="https://www.linkedin.com/in/pinar-boztepe">LinkedIn</a>
+          </nav>
+        </div>
+      </footer>
+    </>
   );
 }
