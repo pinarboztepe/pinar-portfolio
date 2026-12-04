@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pinar Boztepe | Full-Stack Developer",
-  description: "Coding is my kaleidoscope, revealing the depths of human expression in every pixel.",
+  title: "Pinar Boztepe | Software Developer",
+  description: "Portfolio of Pinar Boztepe, a London-based software developer. Explore selected web applications and creative coding projects.",
 };
 
 export default function RootLayout({
