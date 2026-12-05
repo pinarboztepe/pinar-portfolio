@@ -41,6 +41,24 @@
   object-position: center top;
 }
 
+.frames,
+.scene[data-frame-sequence] .portrait video {
+  display: none;
+}
+
+.scene[data-frame-sequence] .portrait {
+  background: url("/images/awakening-start.webp") center top / contain no-repeat;
+}
+
+.scene[data-frame-sequence] .frames[data-frame] {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 3 / 4;
+  background-repeat: no-repeat;
+  background-size: 500% 500%;
+}
+
 .content {
   z-index: 3;
   position: absolute;
