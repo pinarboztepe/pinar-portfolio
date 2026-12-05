@@ -2,6 +2,21 @@ import Image from "next/image";
 import AwakeningHero from "../components/AwakeningHero";
 import styles from "./Portfolio.module.css";
 
+const technologies = [
+  ["JavaScript", "javascript"],
+  ["TypeScript", "typescript"],
+  ["Next.js", "nextdotjs"],
+  ["React", "react"],
+  ["Tailwind CSS", "tailwindcss"],
+  ["Node.js", "nodedotjs"],
+  ["PostgreSQL", "postgresql"],
+  ["Docker", "docker"],
+  ["OpenAI API", "openai"],
+  ["Gemini", "googlegemini"],
+  ["Git", "git"],
+  ["Vercel", "vercel"],
+];
+
 const projects = [
   {
     name: "VANTA / 01",
@@ -115,6 +130,17 @@ export default function Home() {
               <p>I’m a software developer based in London. I love the moment when a rough idea starts to take shape on screen, whether it’s a tool that makes someone’s work easier or an interaction that makes them pause and play.</p>
               <p>Away from the keyboard, I’m usually behind a drum kit, painting, sculpting or playing sport. I notice rhythm everywhere, from a drum fill to the way a page moves as you scroll.</p>
             </div>
+            <section className={styles.technologies} aria-labelledby="technologies-title">
+              <h3 id="technologies-title">Tech I work with</h3>
+              <ul>
+                {technologies.map(([name, icon]) => (
+                  <li key={icon}>
+                    <Image src={`/icons/${icon}.svg`} alt="" width={27} height={27} unoptimized />
+                    <span>{name}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
         </section>
       </main>
