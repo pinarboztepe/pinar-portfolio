@@ -234,6 +234,12 @@
   font-size: .8em;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .contact nav a span {
+    display: none;
+  }
+}
+
 .contact nav {
   display: flex;
   flex-wrap: wrap;
