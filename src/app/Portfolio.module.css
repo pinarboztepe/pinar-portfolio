@@ -216,6 +216,16 @@
   overflow-wrap: anywhere;
 }
 
+.contact a {
+  text-decoration-thickness: 1px;
+  text-decoration-color: #767676;
+}
+
+.contact a:hover,
+.contact a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
 .contact nav {
   display: flex;
   flex-wrap: wrap;
