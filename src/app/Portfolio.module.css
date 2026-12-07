@@ -38,11 +38,10 @@
 
 .projectList {
   margin-top: clamp(1.5rem, 4vw, 3.5rem);
-  border-bottom: 1px solid #646464;
 }
 
-.project {
-  border-top: 1px solid #646464;
+.project + .project {
+  margin-top: clamp(.35rem, 1vw, 1rem);
 }
 
 .project summary {
