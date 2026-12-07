@@ -218,12 +218,20 @@
 
 .contact a {
   text-decoration-thickness: 1px;
-  text-decoration-color: #767676;
+  text-decoration-line: none;
 }
 
 .contact a:hover,
 .contact a:focus-visible {
-  text-decoration-color: currentColor;
+  text-decoration-line: underline;
+}
+
+.contact nav a {
+  gap: .35em;
+}
+
+.contact nav a span {
+  font-size: .8em;
 }
 
 .contact nav {
