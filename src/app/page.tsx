@@ -150,8 +150,8 @@ export default function Home() {
           <h2 id="contact-title">Get in touch</h2>
           <a className={styles.email} href="mailto:hello@pinarboztepe.com">hello@pinarboztepe.com</a>
           <nav aria-label="Contact and profile links">
-            <a href="https://github.com/pinarboztepe">GitHub</a>
-            <a href="https://www.linkedin.com/in/pinar-boztepe">LinkedIn</a>
+            <a href="https://github.com/pinarboztepe">GitHub<span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/pinar-boztepe">LinkedIn<span aria-hidden="true">↗</span></a>
           </nav>
         </div>
       </footer>
