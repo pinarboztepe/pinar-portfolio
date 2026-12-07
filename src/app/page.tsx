@@ -1,5 +1,6 @@
 import Image from "next/image";
 import AwakeningHero from "../components/AwakeningHero";
+import ProjectDialog from "../components/ProjectDialog";
 import styles from "./Portfolio.module.css";
 
 const technologies = [
@@ -80,10 +81,7 @@ export default function Home() {
               <h2 id="work-title">Selected Work</h2>
               <div className={styles.projectList}>
                 {projects.map((project) => (
-                  <details className={styles.project} key={project.name}>
-                    <summary>
-                      <h3>{project.name}</h3>
-                    </summary>
+                  <ProjectDialog name={project.name} key={project.name}>
                     <div className={styles.projectDetails}>
                       <div>
                         <p className={styles.meta}>{project.stack}</p>
@@ -116,7 +114,7 @@ export default function Home() {
                         </div>
                       )}
                     </div>
-                  </details>
+                  </ProjectDialog>
                 ))}
               </div>
             </div>
