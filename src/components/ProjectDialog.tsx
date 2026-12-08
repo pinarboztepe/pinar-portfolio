@@ -1,15 +1,31 @@
 "use client";
 
-import { useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import styles from "../app/Portfolio.module.css";
 
 export default function ProjectDialog({ name, children }: { name: string; children: ReactNode }) {
+  const row = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = useId();
 
+  useEffect(() => {
+    const element = row.current;
+    if (!element || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+
+      element.dataset.entered = "";
+      observer.disconnect();
+    }, { threshold: 0.1 });
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <article className={styles.project}>
+    <article ref={row} className={styles.project}>
       <h3>
         <button
           ref={trigger}

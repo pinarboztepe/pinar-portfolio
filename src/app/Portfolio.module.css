@@ -158,21 +158,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .project {
-      --entry-x: -100vw;
-      animation: project-entry linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 24%;
-    }
+  .project[data-entered] .projectTrigger {
+    --entry-distance: clamp(3.5rem, 12vw, 11rem);
+    --entry-x: calc(-1 * var(--entry-distance));
+    animation: project-entry 380ms ease-out;
+  }
 
-    .project:nth-child(even) {
-      --entry-x: 100vw;
-    }
-
-    .project:focus-within {
-      animation: none;
-    }
+  .project[data-entered]:nth-child(even) .projectTrigger {
+    --entry-x: var(--entry-distance);
   }
 }
 
