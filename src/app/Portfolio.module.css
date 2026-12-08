@@ -159,12 +159,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .project[data-entered] .projectTrigger {
-    --entry-x: -1.5rem;
-    animation: project-entry 320ms ease-out;
+    --entry-distance: clamp(3.5rem, 12vw, 11rem);
+    --entry-x: calc(-1 * var(--entry-distance));
+    animation: project-entry 380ms ease-out;
   }
 
   .project[data-entered]:nth-child(even) .projectTrigger {
-    --entry-x: 1.5rem;
+    --entry-x: var(--entry-distance);
   }
 }
 
