@@ -38,11 +38,10 @@
 
 .projectList {
   margin-top: clamp(1.5rem, 4vw, 3.5rem);
-  border-bottom: 1px solid #646464;
 }
 
-.project {
-  border-top: 1px solid #646464;
+.project + .project {
+  margin-top: clamp(.35rem, 1vw, 1rem);
 }
 
 .projectTrigger {
@@ -249,6 +248,30 @@
   margin-block: 1.2rem;
   font-size: clamp(1rem, 3.5vw, 1.8rem);
   overflow-wrap: anywhere;
+}
+
+.contact a {
+  text-decoration-thickness: 1px;
+  text-decoration-line: none;
+}
+
+.contact a:hover,
+.contact a:focus-visible {
+  text-decoration-line: underline;
+}
+
+.contact nav a {
+  gap: .35em;
+}
+
+.contact nav a span {
+  font-size: .8em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact nav a span {
+    display: none;
+  }
 }
 
 .contact nav {
