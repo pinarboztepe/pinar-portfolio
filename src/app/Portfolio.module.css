@@ -44,22 +44,19 @@
   margin-top: clamp(.35rem, 1vw, 1rem);
 }
 
-.project summary {
+.projectTrigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   min-height: 4rem;
   padding-block: clamp(1rem, 2vw, 1.8rem);
+  width: 100%;
+  text-align: left;
   cursor: pointer;
-  list-style: none;
 }
 
-.project summary::-webkit-details-marker {
-  display: none;
-}
-
-.project summary::after {
+.projectTrigger::after {
   content: "";
   width: .85rem;
   height: .85rem;
@@ -67,14 +64,10 @@
   margin-inline: .5rem;
   border-right: 1px solid currentColor;
   border-bottom: 1px solid currentColor;
-  transform: rotate(45deg);
+  transform: rotate(-45deg);
 }
 
-.project[open] summary::after {
-  transform: rotate(225deg);
-}
-
-.project summary:focus-visible {
+.projectTrigger:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }
@@ -85,6 +78,48 @@
   font-weight: 580;
   letter-spacing: -.055em;
   line-height: 1;
+}
+
+.projectDialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 2rem), 60rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #646464;
+  background: #101010;
+  color: #fafafa;
+}
+
+.projectDialog::backdrop {
+  background: rgb(0 0 0 / .7);
+}
+
+.projectDialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.projectDialogHeader h2 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.projectDialogHeader button {
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.projectDialog .projectDetails {
+  padding-bottom: 0;
 }
 
 .projectDetails {
@@ -135,8 +170,7 @@
       --entry-x: 100vw;
     }
 
-    .project:focus-within,
-    .project[open] {
+    .project:focus-within {
       animation: none;
     }
   }
