@@ -158,21 +158,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .project {
-      --entry-x: -100vw;
-      animation: project-entry linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 24%;
-    }
+  .project[data-entered] .projectTrigger {
+    --entry-x: -1.5rem;
+    animation: project-entry 320ms ease-out;
+  }
 
-    .project:nth-child(even) {
-      --entry-x: 100vw;
-    }
-
-    .project:focus-within {
-      animation: none;
-    }
+  .project[data-entered]:nth-child(even) .projectTrigger {
+    --entry-x: 1.5rem;
   }
 }
 
