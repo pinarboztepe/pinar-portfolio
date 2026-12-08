@@ -231,6 +231,10 @@
   padding-block: clamp(3rem, 9vw, 8rem);
 }
 
+.about {
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
 .about p + p {
   margin-top: 1.2rem;
 }
