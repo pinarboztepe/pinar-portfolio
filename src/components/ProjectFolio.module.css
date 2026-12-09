@@ -1,18 +1,19 @@
 .folio {
   --reveal: var(--opening, 1);
+  --folio-gap: clamp(2.75rem, 6svh, 4.75rem);
+  --book-width: min(clamp(10rem, 28vw, 20rem), 34svh);
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: clamp(25rem, 54vw, 36rem);
-  padding: 2.5rem 0 6rem;
-  align-items: center;
+  min-height: calc(var(--folio-gap) + var(--book-width) / .76);
+  padding-top: var(--folio-gap);
 }
 .folio:focus-within { --reveal: 1; }
 .object {
   position: absolute;
-  top: 1.5rem;
+  top: var(--folio-gap);
   left: 50%;
-  width: min(clamp(10rem, 28vw, 20rem), 36svh);
+  width: var(--book-width);
   aspect-ratio: .76;
   translate: calc(-50% + 50% * var(--reveal)) 0;
   perspective: 1700px;
@@ -81,7 +82,7 @@
   display: grid;
   align-self: start;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(.625rem, 1.15vw, .9rem);
+  gap: clamp(.875rem, 1.5vw, 1.5rem);
 }
 .card {
   --tilt: -2deg;
@@ -96,7 +97,7 @@
   color: #171717;
   box-shadow: 0 12px 25px #0003;
   opacity: var(--card-progress);
-  transform: translateY(calc(32px * (1 - var(--card-progress)))) scale(calc(.88 + .12 * var(--card-progress))) rotate(calc(var(--tilt) * var(--card-progress)));
+  transform: translateY(calc(32px * (1 - var(--card-progress)))) scale(calc(.88 + .12 * var(--card-progress))) rotate(calc(var(--tilt) * 4 * var(--card-progress) * (1 - var(--card-progress))));
 }
 .card:nth-child(even) { --tilt: 2deg; }
 .card:nth-child(2) { --delay: .57; }
@@ -132,7 +133,7 @@
   .cards { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .folio { --reveal: 1; }
+  .folio { --reveal: 1; min-height: 0; }
   .object { display: none; }
   .card { transform: none; }
 }

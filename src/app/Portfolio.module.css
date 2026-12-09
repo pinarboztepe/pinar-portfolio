@@ -14,7 +14,7 @@
   position: relative;
   z-index: 2;
   margin-top: calc(-1 * var(--work-overlap, 0px));
-  padding-block: var(--work-top) clamp(4rem, 10vw, 9rem);
+  padding-block: var(--work-top) clamp(2rem, 4vw, 3.5rem);
   overflow: clip;
   background: #fff;
   color: #141414;
@@ -29,7 +29,7 @@
   .work:has([data-scroll-folio])::after {
     content: "";
     display: block;
-    height: 36svh;
+    height: 22svh;
   }
 
   .work:has([data-scroll-folio]) > .container {

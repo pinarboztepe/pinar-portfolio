@@ -23,7 +23,7 @@ export default function ProjectFolio({ count, children }: { count: number; child
       const bottom = cover.getBoundingClientRect().bottom + Math.min(0, section.getBoundingClientRect().top);
       // Leave room for the whole cover and its shadow before starting the turn.
       const closedHold = Math.min(120, height * .16);
-      const turnDistance = height * .28;
+      const turnDistance = height * .23;
       const opening = motion.matches ? 1 : Math.min(1, Math.max(0, (height - bottom - closedHold) / turnDistance));
       element.style.setProperty("--opening", String(opening));
     };
