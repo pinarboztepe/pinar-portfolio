@@ -27,7 +27,7 @@ export default function ProjectFolio({ count, children }: { count: number; child
       const closedHold = Math.min(120, height * .16);
       turnDistance = Math.max(1, height * .23);
       openingStart = height - stageTop - bookBottom - closedHold;
-      const pin = motion.matches ? 0 : Math.max(0, turnDistance - openingStart);
+      const pin = motion.matches ? 0 : Math.max(0, turnDistance - openingStart) + height * .08;
       section.style.setProperty("--folio-pin-distance", `${pin}px`);
       scheduleUpdate();
     };

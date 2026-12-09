@@ -6,6 +6,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-height: calc(var(--folio-gap) + var(--book-height));
   padding-top: var(--folio-gap);
 }
@@ -89,6 +90,8 @@
   gap: clamp(.875rem, 1.5vw, 1.5rem);
 }
 .card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   --tilt: -2deg;
   --delay: .52;
   --card-progress: clamp(0, (var(--reveal) - var(--delay)) / (1 - var(--delay)), 1);
