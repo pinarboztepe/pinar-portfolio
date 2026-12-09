@@ -11,20 +11,31 @@ export default function ProjectFolio({ count, children }: { count: number; child
     const element = folio.current;
     const cover = book.current;
     const section = element?.closest("section");
-    if (!element || !cover || !section) return;
+    const stage = element?.parentElement;
+    if (!element || !cover || !section || !stage) return;
     element.dataset.scrollFolio = "";
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
+    let openingStart = 0;
+    let turnDistance = 1;
+
+    const measure = () => {
+      const height = window.innerHeight;
+      const stageTop = parseFloat(getComputedStyle(section).paddingTop);
+      const bookBottom = cover.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+      const closedHold = Math.min(120, height * .16);
+      turnDistance = Math.max(1, height * .23);
+      openingStart = height - stageTop - bookBottom - closedHold;
+      const pin = motion.matches ? 0 : Math.max(0, turnDistance - openingStart);
+      section.style.setProperty("--folio-pin-distance", `${pin}px`);
+      scheduleUpdate();
+    };
+
     const update = () => {
       frame = 0;
-      const height = window.innerHeight;
-      // Use the section's scroll position to advance even while the cover is pinned.
-      const bottom = cover.getBoundingClientRect().bottom + Math.min(0, section.getBoundingClientRect().top);
-      // Leave room for the whole cover and its shadow before starting the turn.
-      const closedHold = Math.min(120, height * .16);
-      const turnDistance = height * .23;
-      const opening = motion.matches ? 1 : Math.min(1, Math.max(0, (height - bottom - closedHold) / turnDistance));
+      const top = section.getBoundingClientRect().top;
+      const opening = motion.matches ? 1 : Math.min(1, Math.max(0, (openingStart - top) / turnDistance));
       element.style.setProperty("--opening", String(opening));
     };
 
@@ -32,17 +43,22 @@ export default function ProjectFolio({ count, children }: { count: number; child
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    update();
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    observer.observe(cover);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("resize", measure);
     window.addEventListener("pageshow", scheduleUpdate);
-    motion.addEventListener("change", scheduleUpdate);
+    motion.addEventListener("change", measure);
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", measure);
       window.removeEventListener("pageshow", scheduleUpdate);
-      motion.removeEventListener("change", scheduleUpdate);
+      motion.removeEventListener("change", measure);
       window.cancelAnimationFrame(frame);
+      observer.disconnect();
+      section.style.removeProperty("--folio-pin-distance");
       delete element.dataset.scrollFolio;
     };
   }, []);

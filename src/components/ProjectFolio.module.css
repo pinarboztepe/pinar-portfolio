@@ -1,17 +1,18 @@
 .folio {
   --reveal: var(--opening, 1);
   --folio-gap: clamp(2.75rem, 6svh, 4.75rem);
+  --book-height: calc(var(--book-width) / .76);
   --book-width: min(clamp(10rem, 28vw, 20rem), 34svh);
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: calc(var(--folio-gap) + var(--book-width) / .76);
-  padding-top: var(--folio-gap);
+  min-height: calc(var(--folio-gap) + var(--book-height));
+  padding-top: max(var(--folio-gap), calc((100% + var(--folio-gap) - var(--book-height)) / 2));
 }
 .folio:focus-within { --reveal: 1; }
 .object {
   position: absolute;
-  top: var(--folio-gap);
+  top: max(var(--folio-gap), calc((100% + var(--folio-gap) - var(--book-height)) / 2));
   left: 50%;
   width: var(--book-width);
   aspect-ratio: .76;
@@ -80,7 +81,9 @@
 .cards {
   position: relative;
   display: grid;
-  align-self: start;
+  align-self: center;
+  width: min(100%, 90rem);
+  justify-self: center;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(.875rem, 1.5vw, 1.5rem);
 }
@@ -124,13 +127,24 @@
 .folio .card .stack { margin-bottom: .45rem; font: .75rem/1.4 var(--font-geist-mono), monospace; }
 .card a { gap: .35rem; font-size: .875rem; width: fit-content; }
 @media (max-width: 900px) {
-  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .object { top: var(--folio-gap); }
+}
+@media (570px < width <= 900px) {
+  .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .card { grid-column: span 2; }
+  .card:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
 }
 @media (max-width: 570px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - clamp(.875rem, 1.5vw, 1.5rem)) / 2);
+    justify-self: center;
+  }
 }
 @media (max-width: 350px) {
   .cards { grid-template-columns: 1fr; }
+  .card:last-child:nth-child(odd) { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .folio { --reveal: 1; min-height: 0; }
