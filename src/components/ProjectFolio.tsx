@@ -5,18 +5,23 @@ import styles from "./ProjectFolio.module.css";
 
 export default function ProjectFolio({ count, children }: { count: number; children: ReactNode }) {
   const folio = useRef<HTMLDivElement>(null);
+  const book = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const element = folio.current;
-    if (!element) return;
+    const cover = book.current;
+    if (!element || !cover) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
     const update = () => {
       frame = 0;
-      const top = element.getBoundingClientRect().top;
       const height = window.innerHeight;
-      const opening = motion.matches ? 1 : Math.min(1, Math.max(0, (height * .76 - top) / (height * .56)));
+      const bottom = cover.getBoundingClientRect().bottom;
+      // Leave room for the whole cover and its shadow before starting the turn.
+      const closedHold = Math.min(120, height * .16);
+      const turnDistance = height * .28;
+      const opening = motion.matches ? 1 : Math.min(1, Math.max(0, (height - bottom - closedHold) / turnDistance));
       element.style.setProperty("--opening", String(opening));
     };
 
@@ -40,7 +45,7 @@ export default function ProjectFolio({ count, children }: { count: number; child
 
   return (
     <div className={styles.folio} ref={folio} id="work-projects" tabIndex={-1}>
-      <div className={styles.object} aria-hidden="true">
+      <div className={styles.object} ref={book} aria-hidden="true">
         <div className={styles.back} />
         <div className={styles.paper} />
         <div className={styles.paper} />

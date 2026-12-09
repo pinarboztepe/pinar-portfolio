@@ -10,11 +10,11 @@
 .folio:focus-within { --reveal: 1; }
 .object {
   position: absolute;
-  top: 15rem;
+  top: 1.5rem;
   left: 50%;
-  width: clamp(10rem, 28vw, 20rem);
+  width: min(clamp(10rem, 28vw, 20rem), 36svh);
   aspect-ratio: .76;
-  translate: calc(-50% + 50% * var(--reveal)) -50%;
+  translate: calc(-50% + 50% * var(--reveal)) 0;
   perspective: 1700px;
   pointer-events: none;
 }
@@ -46,7 +46,7 @@
 }
 .cover b { font-size: clamp(1rem, 2.4vw, 1.8rem); font-weight: 500; letter-spacing: .12em; }
 .cover small { margin-top: .625rem; font: .875rem var(--font-geist-mono), monospace; color: #e8e8e8; }
-.cover > :is(b, small) { opacity: clamp(0, 1 - 2 * var(--reveal), 1); }
+.cover > :is(b, small) { opacity: clamp(0, 1.6 - 2 * var(--reveal), 1); }
 .spine {
   position: absolute;
   inset: 0 auto 0 0;
@@ -85,7 +85,7 @@
 }
 .card {
   --tilt: -2deg;
-  --delay: .25;
+  --delay: .52;
   --card-progress: clamp(0, (var(--reveal) - var(--delay)) / (1 - var(--delay)), 1);
   display: grid;
   grid-template-rows: auto auto auto 1fr auto;
@@ -99,10 +99,10 @@
   transform: translateY(calc(32px * (1 - var(--card-progress)))) scale(calc(.88 + .12 * var(--card-progress))) rotate(calc(var(--tilt) * var(--card-progress)));
 }
 .card:nth-child(even) { --tilt: 2deg; }
-.card:nth-child(2) { --delay: .32; }
-.card:nth-child(3) { --delay: .39; }
-.card:nth-child(4) { --delay: .46; }
-.card:nth-child(5) { --delay: .53; }
+.card:nth-child(2) { --delay: .57; }
+.card:nth-child(3) { --delay: .62; }
+.card:nth-child(4) { --delay: .67; }
+.card:nth-child(5) { --delay: .72; }
 .visual {
   display: grid;
   place-items: center;
