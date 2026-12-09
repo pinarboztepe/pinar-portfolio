@@ -19,6 +19,7 @@ export default function AwakeningHero({ children }: { children: ReactNode }) {
     const heroStage = stage.current;
     const video = portraitVideo.current;
     const frameDisplay = portraitFrames.current;
+    const work = pinnedSequence?.querySelector("#work");
     if (!scrollRunway || !pinnedSequence || !section || !heroStage || !video || !frameDisplay) return;
 
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
@@ -43,14 +44,19 @@ export default function AwakeningHero({ children }: { children: ReactNode }) {
 
     const update = () => {
       frame = 0;
+      if (work && !reduceMotion) {
+        const stageBounds = heroStage.getBoundingClientRect();
+        const covered = Math.max(0, Math.min(stageBounds.height, stageBounds.bottom - work.getBoundingClientRect().top));
+        heroStage.style.setProperty("--work-cover", `${covered}px`);
+      }
+
       const compactDistance = scrollRunway.offsetHeight - pinnedSequence.offsetHeight;
       const scrollRegion = compactDistance > 0 ? scrollRunway : section;
       const distance = compactDistance > 0
         ? compactDistance
-        : Math.max(1, section.clientHeight - heroStage.clientHeight);
+        : Math.max(1, section.clientHeight - heroStage.clientHeight * 2);
       const scrollProgress = -scrollRegion.getBoundingClientRect().top / distance;
       const progress = clamp(scrollProgress);
-      if (compactDistance > 0) scrollRunway.style.setProperty("--wake-progress", String(progress));
       const fade = compactDistance > 0 ? clamp((scrollProgress - 1.05) / 0.28) : clamp((progress - 0.87) / 0.13);
       section.style.setProperty("--portrait-opacity", String(1 - fade * 0.65));
 
@@ -98,6 +104,7 @@ export default function AwakeningHero({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", scheduleUpdate);
       window.removeEventListener("pageshow", scheduleUpdate);
       for (const sheet of sheets) sheet.removeEventListener("load", scheduleUpdate);
+      heroStage.style.removeProperty("--work-cover");
       delete section.dataset.frameSequence;
       delete frameDisplay.dataset.frame;
       window.cancelAnimationFrame(frame);
@@ -125,7 +132,7 @@ export default function AwakeningHero({ children }: { children: ReactNode }) {
             <div className={styles.content}>
               <p>Software Developer · London</p>
               <h1 id="awakening-title">Pinar<br /> Boztepe</h1>
-              <a href="#work">View work</a>
+              <a href="#work-projects">View work</a>
             </div>
             <span className={styles.scroll} aria-hidden="true">Scroll to wake</span>
           </div>

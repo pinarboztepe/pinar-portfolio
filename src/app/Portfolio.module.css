@@ -10,14 +10,38 @@
 }
 
 .work {
+  --work-top: clamp(1.5rem, 5svh, 3.5rem);
   position: relative;
   z-index: 2;
-  margin-top: calc(-1 * var(--work-overlap, clamp(4rem, 13svh, 8rem)));
-  scroll-margin-top: var(--work-scroll-margin, 0px);
-  padding-block: clamp(2rem, 6vw, 5rem) clamp(4rem, 10vw, 9rem);
+  margin-top: calc(-1 * var(--work-overlap, 0px));
+  padding-block: var(--work-top);
   overflow: clip;
   background: #fff;
   color: #141414;
+}
+
+.work > .container {
+  --work-gutter: min(var(--hero-gutter, 8vw), 8vw);
+  width: calc(100% - 2 * var(--work-gutter));
+  min-width: 0;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work:has([data-scroll-folio])::after {
+    content: "";
+    display: block;
+    height: var(--folio-pin-distance, 0px);
+  }
+
+  .work:has([data-scroll-folio]) > .container {
+    position: sticky;
+    top: var(--work-top);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - 2 * var(--work-top));
+  }
 }
 
 .work h2,
@@ -28,6 +52,10 @@
   font-weight: 620;
   line-height: .97;
   letter-spacing: -.07em;
+}
+
+.work h2 {
+  margin-inline-start: max(0px, var(--hero-gutter) - 8vw);
 }
 
 .about .container {
@@ -280,10 +308,6 @@
 @media (max-width: 640px) {
   .container {
     width: 90%;
-  }
-
-  .work {
-    --overlap: 3.25rem;
   }
 
   .projectDetails,
