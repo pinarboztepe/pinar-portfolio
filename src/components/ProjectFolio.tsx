@@ -1,23 +1,45 @@
 "use client";
 
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./ProjectFolio.module.css";
 
 export default function ProjectFolio({ count, children }: { count: number; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const panelId = useId();
-  const toggle = useRef<HTMLButtonElement>(null);
+  const folio = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = folio.current;
+    if (!element) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const top = element.getBoundingClientRect().top;
+      const height = window.innerHeight;
+      const opening = motion.matches ? 1 : Math.min(1, Math.max(0, (height * .76 - top) / (height * .56)));
+      element.style.setProperty("--opening", String(opening));
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("pageshow", scheduleUpdate);
+    motion.addEventListener("change", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("pageshow", scheduleUpdate);
+      motion.removeEventListener("change", scheduleUpdate);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
-    <div
-      className={styles.folio}
-      data-open={open || undefined}
-      onKeyDown={(event) => {
-        if (event.key !== "Escape" || !open) return;
-        setOpen(false);
-        toggle.current?.focus({ preventScroll: true });
-      }}
-    >
+    <div className={styles.folio} ref={folio} id="work-projects" tabIndex={-1}>
       <div className={styles.object} aria-hidden="true">
         <div className={styles.back} />
         <div className={styles.paper} />
@@ -29,17 +51,7 @@ export default function ProjectFolio({ count, children }: { count: number; child
         </div>
         <div className={styles.clip} />
       </div>
-      <button
-        className={styles.toggle}
-        ref={toggle}
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen(!open)}
-      >
-        {open ? "Close folio" : "Open folio"}
-      </button>
-      <div className={styles.cards} id={panelId} inert={!open}>
+      <div className={styles.cards}>
         {children}
       </div>
     </div>

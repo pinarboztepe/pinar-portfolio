@@ -1,4 +1,5 @@
 .folio {
+  --reveal: var(--opening, 1);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -6,18 +7,17 @@
   padding: 2.5rem 0 6rem;
   align-items: center;
 }
+.folio:focus-within { --reveal: 1; }
 .object {
   position: absolute;
-  top: 46%;
+  top: 15rem;
   left: 50%;
   width: clamp(10rem, 28vw, 20rem);
   aspect-ratio: .76;
-  translate: -50% -50%;
+  translate: calc(-50% + 50% * var(--reveal)) -50%;
   perspective: 1700px;
   pointer-events: none;
-  transition: translate .8s cubic-bezier(.2,.65,.2,1);
 }
-.folio[data-open] .object { translate: 0 -50%; }
 .back, .cover, .paper {
   position: absolute;
   inset: 0;
@@ -38,7 +38,7 @@
 .cover {
   z-index: 2;
   transform-origin: left center;
-  transition: transform .8s cubic-bezier(.2,.65,.2,1);
+  transform: rotateY(calc(-165deg * var(--reveal)));
   display: grid;
   align-content: center;
   padding: 12%;
@@ -46,8 +46,7 @@
 }
 .cover b { font-size: clamp(1rem, 2.4vw, 1.8rem); font-weight: 500; letter-spacing: .12em; }
 .cover small { margin-top: .625rem; font: .875rem var(--font-geist-mono), monospace; color: #e8e8e8; }
-.folio[data-open] .cover { transform: rotateY(-165deg); }
-.folio[data-open] .cover > :is(b, small) { opacity: 0; }
+.cover > :is(b, small) { opacity: clamp(0, 1 - 2 * var(--reveal), 1); }
 .spine {
   position: absolute;
   inset: 0 auto 0 0;
@@ -64,7 +63,7 @@
   height: 45px;
   border-radius: 5px;
   background: linear-gradient(90deg, #121212, #5c5c5c, #1c1c1c);
-  transition: transform .5s ease;
+  transform: translate(calc(32px * var(--reveal)), calc(115px * var(--reveal))) rotate(calc(23deg * var(--reveal)));
 }
 .clip::before {
   content: "";
@@ -77,33 +76,17 @@
   border-right: 0;
   border-radius: 30px 0 0 30px;
 }
-.folio[data-open] .clip { transform: translate(clamp(10px, 4vw, 55px), 145px) rotate(23deg); }
-.toggle {
-  position: absolute;
-  z-index: 5;
-  bottom: .625rem;
-  justify-self: center;
-  min-height: 44px;
-  padding: .5rem 1rem;
-  border: 1px solid #949494;
-  border-radius: 6px;
-  background: #202020;
-  color: white;
-  font: .875rem var(--font-geist-mono), monospace;
-  cursor: pointer;
-}
-.toggle:hover { background: #343434; }
-.toggle:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
 .cards {
   position: relative;
-  display: none;
+  display: grid;
+  align-self: start;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(.625rem, 1.15vw, .9rem);
 }
-.folio[data-open] .cards { display: grid; }
 .card {
   --tilt: -2deg;
-  --delay: 160ms;
+  --delay: .25;
+  --card-progress: clamp(0, (var(--reveal) - var(--delay)) / (1 - var(--delay)), 1);
   display: grid;
   grid-template-rows: auto auto auto 1fr auto;
   padding: .625rem;
@@ -112,17 +95,14 @@
   background: #fafafa;
   color: #171717;
   box-shadow: 0 12px 25px #0003;
-  animation: unfold .65s cubic-bezier(.2,.7,.2,1) var(--delay) both;
+  opacity: var(--card-progress);
+  transform: translateY(calc(32px * (1 - var(--card-progress)))) scale(calc(.88 + .12 * var(--card-progress))) rotate(calc(var(--tilt) * var(--card-progress)));
 }
 .card:nth-child(even) { --tilt: 2deg; }
-.card:nth-child(2) { --delay: 220ms; }
-.card:nth-child(3) { --delay: 280ms; }
-.card:nth-child(4) { --delay: 340ms; }
-.card:nth-child(5) { --delay: 400ms; }
-@keyframes unfold {
-  from { opacity: 0; transform: translateY(35px) scale(.86); }
-  to { opacity: 1; transform: rotate(var(--tilt)); }
-}
+.card:nth-child(2) { --delay: .32; }
+.card:nth-child(3) { --delay: .39; }
+.card:nth-child(4) { --delay: .46; }
+.card:nth-child(5) { --delay: .53; }
 .visual {
   display: grid;
   place-items: center;
@@ -144,15 +124,15 @@
 .card a { gap: .35rem; font-size: .875rem; width: fit-content; }
 @media (max-width: 900px) {
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .folio[data-open] .object { top: 34%; }
 }
 @media (max-width: 570px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .folio[data-open] .object { top: 27%; }
 }
 @media (max-width: 350px) {
   .cards { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .folio *, .folio *::before { animation: none; transition: none; }
+  .folio { --reveal: 1; }
+  .object { display: none; }
+  .card { transform: none; }
 }

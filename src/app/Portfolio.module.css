@@ -12,12 +12,16 @@
 .work {
   position: relative;
   z-index: 2;
-  margin-top: calc(-1 * var(--work-overlap, clamp(4rem, 13svh, 8rem)));
-  scroll-margin-top: var(--work-scroll-margin, 0px);
+  margin-top: calc(-1 * var(--work-overlap, 0px));
   padding-block: clamp(2rem, 6vw, 5rem) clamp(4rem, 10vw, 9rem);
   overflow: clip;
   background: #fff;
   color: #141414;
+}
+
+.work > .container {
+  width: auto;
+  margin-inline: min(var(--hero-gutter), 8vw);
 }
 
 .work h2,
@@ -28,6 +32,10 @@
   font-weight: 620;
   line-height: .97;
   letter-spacing: -.07em;
+}
+
+.work h2 {
+  margin-inline-start: max(0px, var(--hero-gutter) - 8vw);
 }
 
 .about .container {
@@ -280,10 +288,6 @@
 @media (max-width: 640px) {
   .container {
     width: 90%;
-  }
-
-  .work {
-    --overlap: 3.25rem;
   }
 
   .projectDetails,

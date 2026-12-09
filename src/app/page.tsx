@@ -39,7 +39,7 @@ const projects = [
     stack: "Next.js · React Three Fiber · GSAP",
     description: "I built an interactive 3D helmet configurator with a scroll-driven explainer, finish and size controls, and a demo shopping bag.",
     href: "https://vanta.pinarboztepe.com/",
-    label: "Open live demo",
+    label: "View live demo",
     image: {
       src: "/images/vanta-obsidian.webp",
       alt: "VANTA / 01 concept helmet with a dark visor",
@@ -115,7 +115,7 @@ export default function Home() {
                     )}
                     {project.image && (
                       <div className={folio.visual}>
-                        <Image {...project.image} sizes="(max-width: 570px) 45vw, (max-width: 900px) 30vw, 18vw" />
+                        <Image {...project.image} alt={project.image.alt} sizes="(max-width: 570px) 45vw, (max-width: 900px) 30vw, 18vw" />
                       </div>
                     )}
                     <h3>{project.name}</h3>

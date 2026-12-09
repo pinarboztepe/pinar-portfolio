@@ -1,10 +1,15 @@
 .runway,
 .sequence {
+  --hero-gutter: clamp(1.5rem, 8vw, 9rem);
   display: contents;
 }
 
+.sequence {
+  --work-overlap: 100svh;
+}
+
 .scene {
-  min-height: 210svh;
+  min-height: calc(210svh + var(--work-overlap));
   background: #fff;
   color: #141414;
 }
@@ -62,7 +67,7 @@
 .content {
   z-index: 3;
   position: absolute;
-  inset: auto auto 12% clamp(1.5rem, 8vw, 9rem);
+  inset: auto auto 12% var(--hero-gutter);
   font-family: var(--font-geist-sans), sans-serif;
 }
 
@@ -127,8 +132,13 @@
 }
 
 @media (max-width: 640px) and (orientation: portrait) {
+  .sequence {
+    --compact-width: min(calc(100vw - 3rem), 47svh, 24rem);
+    --hero-gutter: calc((100vw - var(--compact-width)) / 2);
+  }
+
   .stage {
-    --portrait-width: min(calc(100vw - 3rem), 47svh, 24rem);
+    --portrait-width: var(--compact-width);
     display: grid;
     grid-template-columns: var(--portrait-width);
     justify-content: center;
@@ -165,8 +175,13 @@
 }
 
 @media (640px < width <= 1100px) and (orientation: portrait) {
+  .sequence {
+    --compact-width: min(76vw, 49.5svh, 42rem);
+    --hero-gutter: calc((100vw - var(--compact-width)) / 2);
+  }
+
   .stage {
-    --portrait-width: min(76vw, 49.5svh, 42rem);
+    --portrait-width: var(--compact-width);
     display: grid;
     grid-template-columns: var(--portrait-width);
     justify-content: center;
@@ -205,10 +220,11 @@
 @media (max-width: 1100px) and (orientation: portrait) {
   .scene {
     min-height: 0;
+    padding-bottom: var(--work-overlap);
   }
 
   .stage {
-    position: relative;
+    position: sticky;
     height: auto;
     min-height: 100svh;
     grid-template-rows: 1fr auto auto 2fr auto;
@@ -227,9 +243,6 @@
     grid-row: 5;
   }
 
-  .sequence {
-    --work-overlap: 0px;
-  }
 }
 
 @media (max-width: 1100px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
@@ -245,7 +258,6 @@
   }
 
   .sequence {
-    --work-scroll-margin: calc(var(--wake-distance) * (var(--wake-progress, 0) - 1));
     display: block;
     position: sticky;
     top: 0;
@@ -253,6 +265,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sequence { --work-overlap: 0px; }
+
   .scene {
     min-height: 100svh;
   }
