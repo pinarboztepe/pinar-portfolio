@@ -1,6 +1,7 @@
 import Image from "next/image";
 import AwakeningHero from "../components/AwakeningHero";
-import ProjectDialog from "../components/ProjectDialog";
+import ProjectFolio from "../components/ProjectFolio";
+import folio from "../components/ProjectFolio.module.css";
 import styles from "./Portfolio.module.css";
 
 const technologies = [
@@ -20,17 +21,31 @@ const technologies = [
 
 const projects = [
   {
+    name: "NACRE",
+    stack: "JavaScript · Canvas",
+    description: "A scroll-driven jewellery concept that takes you underwater, from discovering a pearl to revealing the finished necklace.",
+    href: "https://nacre.pinarboztepe.com/",
+    label: "View live demo",
+    image: {
+      src: "/images/nacre-pearl.webp",
+      alt: "An open oyster with a pearl on a sea-green ocean floor",
+      className: folio.nacre,
+      width: 768,
+      height: 432,
+    },
+  },
+  {
     name: "VANTA / 01",
     stack: "Next.js · React Three Fiber · GSAP",
     description: "I built an interactive 3D helmet configurator with a scroll-driven explainer, finish and size controls, and a demo shopping bag.",
     href: "https://vanta.pinarboztepe.com/",
     label: "Open live demo",
     image: {
-      src: "/images/vanta-helmet.webp",
+      src: "/images/vanta-obsidian.webp",
       alt: "VANTA / 01 concept helmet with a dark visor",
-      className: styles.helmetImage,
-      width: 1440,
-      height: 900,
+      className: folio.vanta,
+      width: 703,
+      height: 480,
     },
   },
   {
@@ -42,7 +57,7 @@ const projects = [
     image: {
       src: "/images/spin-studio-wheel.webp",
       alt: "Spin Studio prize wheel with six segments",
-      className: styles.wheelImage,
+      className: folio.spin,
       width: 826,
       height: 802,
     },
@@ -64,7 +79,7 @@ const projects = [
     image: {
       src: "/images/vempo.png",
       alt: "The Vempo music visualisation interface",
-      className: styles.vempoImage,
+      className: folio.vempo,
       width: 3024,
       height: 1712,
     },
@@ -79,44 +94,39 @@ export default function Home() {
           <section id="work" aria-labelledby="work-title" className={styles.work}>
             <div className={styles.container}>
               <h2 id="work-title">Selected Work</h2>
-              <div className={styles.projectList}>
+              <ProjectFolio count={projects.length}>
                 {projects.map((project) => (
-                  <ProjectDialog name={project.name} key={project.name}>
-                    <div className={styles.projectDetails}>
-                      <div>
-                        <p className={styles.meta}>{project.stack}</p>
-                        <p>{project.description}</p>
-                        <a href={project.href}>{project.label}</a>
-                      </div>
-                      {project.showWorkflow && (
-                        <div className={styles.projectVisual}>
-                          <figure className={styles.workflow}>
-                            <figcaption>Campaign workflow</figcaption>
-                            <div className={styles.workflowFlow}>
-                              <span className={styles.brief}>Campaign brief</span>
-                              <span className={styles.connector} aria-hidden="true" />
-                              <div className={styles.formats} aria-label="Output formats">
-                                <span><i aria-hidden="true" />Landscape</span>
-                                <span><i aria-hidden="true" />Square</span>
-                                <span><i aria-hidden="true" />Portrait</span>
-                              </div>
+                  <article className={folio.card} key={project.name}>
+                    {project.showWorkflow && (
+                      <div className={folio.visual}>
+                        <figure className={styles.workflow}>
+                          <figcaption>Campaign workflow</figcaption>
+                          <div className={styles.workflowFlow}>
+                            <span className={styles.brief}>Campaign brief</span>
+                            <span className={styles.connector} aria-hidden="true" />
+                            <div className={styles.formats} aria-label="Output formats">
+                              <span><i aria-hidden="true" />Landscape</span>
+                              <span><i aria-hidden="true" />Square</span>
+                              <span><i aria-hidden="true" />Portrait</span>
                             </div>
-                          </figure>
-                        </div>
-                      )}
-                      {project.image && (
-                        <div className={styles.projectVisual}>
-                          <Image
-                            {...project.image}
-                            className={[styles.projectImage, project.image.className].filter(Boolean).join(" ")}
-                            sizes="(max-width: 640px) 90vw, 42vw"
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </ProjectDialog>
+                          </div>
+                        </figure>
+                      </div>
+                    )}
+                    {project.image && (
+                      <div className={folio.visual}>
+                        <Image {...project.image} sizes="(max-width: 570px) 45vw, (max-width: 900px) 30vw, 18vw" />
+                      </div>
+                    )}
+                    <h3>{project.name}</h3>
+                    <p className={folio.stack}>{project.stack}</p>
+                    <p>{project.description}</p>
+                    <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={project.label + " for " + project.name + " (opens in a new tab)"}>
+                      {project.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
                 ))}
-              </div>
+              </ProjectFolio>
             </div>
           </section>
         </AwakeningHero>

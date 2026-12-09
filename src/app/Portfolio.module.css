@@ -16,8 +16,8 @@
   scroll-margin-top: var(--work-scroll-margin, 0px);
   padding-block: clamp(2rem, 6vw, 5rem) clamp(4rem, 10vw, 9rem);
   overflow: clip;
-  background: #101010;
-  color: #fafafa;
+  background: #fff;
+  color: #141414;
 }
 
 .work h2,
