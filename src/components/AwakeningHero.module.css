@@ -22,6 +22,7 @@
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
+  clip-path: inset(0 0 var(--work-cover, 0px) 0);
 }
 
 .portrait {

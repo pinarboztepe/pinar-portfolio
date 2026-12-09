@@ -17,6 +17,7 @@
   width: var(--book-width);
   aspect-ratio: .76;
   translate: calc(-50% + 50% * var(--reveal)) 0;
+  opacity: clamp(0, (1 - var(--reveal)) * 6, 1);
   perspective: 1700px;
   pointer-events: none;
 }

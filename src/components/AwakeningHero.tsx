@@ -19,6 +19,7 @@ export default function AwakeningHero({ children }: { children: ReactNode }) {
     const heroStage = stage.current;
     const video = portraitVideo.current;
     const frameDisplay = portraitFrames.current;
+    const work = pinnedSequence?.querySelector("#work");
     if (!scrollRunway || !pinnedSequence || !section || !heroStage || !video || !frameDisplay) return;
 
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
@@ -43,6 +44,12 @@ export default function AwakeningHero({ children }: { children: ReactNode }) {
 
     const update = () => {
       frame = 0;
+      if (work && !reduceMotion) {
+        const stageBounds = heroStage.getBoundingClientRect();
+        const covered = Math.max(0, Math.min(stageBounds.height, stageBounds.bottom - work.getBoundingClientRect().top));
+        heroStage.style.setProperty("--work-cover", `${covered}px`);
+      }
+
       const compactDistance = scrollRunway.offsetHeight - pinnedSequence.offsetHeight;
       const scrollRegion = compactDistance > 0 ? scrollRunway : section;
       const distance = compactDistance > 0
@@ -97,6 +104,7 @@ export default function AwakeningHero({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", scheduleUpdate);
       window.removeEventListener("pageshow", scheduleUpdate);
       for (const sheet of sheets) sheet.removeEventListener("load", scheduleUpdate);
+      heroStage.style.removeProperty("--work-cover");
       delete section.dataset.frameSequence;
       delete frameDisplay.dataset.frame;
       window.cancelAnimationFrame(frame);
