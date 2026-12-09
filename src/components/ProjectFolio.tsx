@@ -10,14 +10,17 @@ export default function ProjectFolio({ count, children }: { count: number; child
   useEffect(() => {
     const element = folio.current;
     const cover = book.current;
-    if (!element || !cover) return;
+    const section = element?.closest("section");
+    if (!element || !cover || !section) return;
+    element.dataset.scrollFolio = "";
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
     const update = () => {
       frame = 0;
       const height = window.innerHeight;
-      const bottom = cover.getBoundingClientRect().bottom;
+      // Use the section's scroll position to advance even while the cover is pinned.
+      const bottom = cover.getBoundingClientRect().bottom + Math.min(0, section.getBoundingClientRect().top);
       // Leave room for the whole cover and its shadow before starting the turn.
       const closedHold = Math.min(120, height * .16);
       const turnDistance = height * .28;
@@ -40,6 +43,7 @@ export default function ProjectFolio({ count, children }: { count: number; child
       window.removeEventListener("pageshow", scheduleUpdate);
       motion.removeEventListener("change", scheduleUpdate);
       window.cancelAnimationFrame(frame);
+      delete element.dataset.scrollFolio;
     };
   }, []);
 
