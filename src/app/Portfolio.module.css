@@ -11,11 +11,10 @@
 
 .work {
   --work-top: clamp(1.5rem, 5svh, 3.5rem);
-  --work-bottom: clamp(1.75rem, 3svh, 2.5rem);
   position: relative;
   z-index: 2;
   margin-top: calc(-1 * var(--work-overlap, 0px));
-  padding-block: var(--work-top) var(--work-bottom);
+  padding-block: var(--work-top);
   overflow: clip;
   background: #fff;
   color: #141414;
@@ -38,7 +37,10 @@
   .work:has([data-scroll-folio]) > .container {
     position: sticky;
     top: var(--work-top);
-    min-height: calc(100svh - var(--work-top) - var(--work-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - 2 * var(--work-top));
   }
 }
 
