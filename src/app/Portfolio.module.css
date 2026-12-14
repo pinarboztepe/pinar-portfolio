@@ -16,8 +16,8 @@
   margin-top: calc(-1 * var(--work-overlap, 0px));
   padding-block: var(--work-top);
   overflow: clip;
-  background: #fff;
-  color: #141414;
+  background: #000;
+  color: #fff;
 }
 
 .work > .container {
