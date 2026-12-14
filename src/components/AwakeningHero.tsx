@@ -57,8 +57,6 @@ export default function AwakeningHero({ children }: { children: ReactNode }) {
         : Math.max(1, section.clientHeight - heroStage.clientHeight * 2);
       const scrollProgress = -scrollRegion.getBoundingClientRect().top / distance;
       const progress = clamp(scrollProgress);
-      const fade = compactDistance > 0 ? clamp((scrollProgress - 1.05) / 0.28) : clamp((progress - 0.87) / 0.13);
-      section.style.setProperty("--portrait-opacity", String(1 - fade * 0.65));
 
       const duration = useFrameSequence ? frameCount / framesPerSecond : video.duration;
       if (Number.isFinite(duration)) {
