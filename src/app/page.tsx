@@ -20,6 +20,20 @@ const technologies = [
 
 const projects = [
   {
+    name: "Inkspect",
+    kind: "Interactive AI code review demo",
+    stack: "RustJX · React · JavaScript",
+    description: "I built a scroll-driven landing page where an animated detective catches a bug that rejects a zero balance. Scroll back to compare the original code with the fix.",
+    href: "https://inkspect.pinarboztepe.com/",
+    label: "View live demo",
+    image: {
+      src: "/images/inkspect.webp",
+      alt: "Inkspector looking up at a JavaScript code snippet",
+      width: 960,
+      height: 540,
+    },
+  },
+  {
     name: "NACRE",
     kind: "Scroll-driven jewellery story",
     stack: "JavaScript · Canvas",
