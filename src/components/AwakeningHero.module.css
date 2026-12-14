@@ -91,7 +91,7 @@
   margin: .55rem 0 1.5rem;
   font-size: clamp(3.1rem, 8vw, 9rem);
   font-weight: 650;
-  letter-spacing: -.085em;
+  letter-spacing: -0.04em;
   line-height: .84;
 }
 
@@ -173,7 +173,6 @@
     margin: .35rem 0 .3rem;
     font-size: min(12.2vw, 4.5rem);
     line-height: .95;
-    letter-spacing: -0.04em;
   }
 
   .content h1 br {
@@ -217,7 +216,6 @@
     margin: .4rem 0 .7rem;
     font-size: min(10.8vw, 7.375rem);
     line-height: .95;
-    letter-spacing: -0.04em;
   }
 
   .content h1 br {
