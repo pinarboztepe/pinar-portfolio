@@ -13,6 +13,9 @@ export default function ProjectDisclosure({ children }: { children: ReactNode })
     if (!window.matchMedia("(max-width: 850px)").matches) return;
 
     event.preventDefault();
+    // The sticky hero runway can make the browser anchor to content below the list.
+    const root = document.documentElement;
+    root.style.overflowAnchor = "none";
     const opening = !row.open || closing.current;
     const start = row.getBoundingClientRect().height;
     transition.current?.cancel();
@@ -23,13 +26,9 @@ export default function ProjectDisclosure({ children }: { children: ReactNode })
     const bounds = row.getBoundingClientRect();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (opening) {
-      const inset = Math.max(16, (window.innerHeight - bounds.height) / 2);
-      window.scrollBy({ top: bounds.top - inset, behavior: reduced ? "instant" : "smooth" });
-    }
-
     if (reduced) {
       row.open = opening;
+      requestAnimationFrame(() => root.style.removeProperty("overflow-anchor"));
       return;
     }
 
@@ -42,6 +41,7 @@ export default function ProjectDisclosure({ children }: { children: ReactNode })
     transition.current = animation;
     animation.onfinish = () => {
       if (transition.current !== animation) return;
+      requestAnimationFrame(() => root.style.removeProperty("overflow-anchor"));
       row.open = opening;
       closing.current = false;
       transition.current = null;
