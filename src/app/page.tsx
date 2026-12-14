@@ -1,3 +1,4 @@
+import ProjectDisclosure from "../components/ProjectDisclosure";
 import Image from "next/image";
 import AwakeningHero from "../components/AwakeningHero";
 import styles from "./Portfolio.module.css";
@@ -94,7 +95,7 @@ export default function Home() {
             <div id="work-projects">
               <h2 id="work-title">Selected <span>Work</span></h2>
               {projects.map((project, index) => (
-                <details key={project.name}>
+                <ProjectDisclosure key={project.name}>
                   <summary>
                     <small>{String(index + 1).padStart(2, "0")}</small>
                     <strong>{project.name}</strong>
@@ -119,7 +120,7 @@ export default function Home() {
                       </a>
                     </div>
                   </article>
-                </details>
+                </ProjectDisclosure>
               ))}
             </div>
           </section>
