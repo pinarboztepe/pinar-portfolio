@@ -613,3 +613,9 @@
     transform: none;
   }
 }
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
