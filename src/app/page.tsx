@@ -20,6 +20,21 @@ const technologies = [
 
 const projects = [
   {
+    name: "SYNTHBLOOD",
+    kind: "Interactive cyberpunk narrative",
+    stack: "HTML · CSS · JavaScript · Canvas",
+    description: "I built a cinematic 2D detective experience set in London in 2091, with scroll-driven storytelling, character customisation, interactive investigations and multiple endings.",
+    href: "https://synthblood.pinarboztepe.com/",
+    label: "View live demo",
+    sourceHref: "https://github.com/pinarboztepe/synthblood",
+    image: {
+      src: "/images/synthblood.jpg",
+      alt: "NYX and Duman overlooking a neon-lit, rain-soaked futuristic London",
+      width: 1440,
+      height: 810,
+    },
+  },
+  {
     name: "Inkspect",
     kind: "Interactive AI code review demo",
     stack: "RustJX · React · JavaScript",
@@ -126,12 +141,22 @@ export default function Home() {
                     )}
                     <div>
                       <p>{project.description}</p>
-                      <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={project.label + " for " + project.name + " (opens in a new tab)"}>
-                        {project.label}
-                        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-                          <path d="M3 13L13 3M3 3H13V13" />
-                        </svg>
-                      </a>
+                      <div className={styles.projectLinks}>
+                        <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={project.label + " for " + project.name + " (opens in a new tab)"}>
+                          {project.label}
+                          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+                            <path d="M3 13L13 3M3 3H13V13" />
+                          </svg>
+                        </a>
+                        {project.sourceHref && (
+                          <a href={project.sourceHref} target="_blank" rel="noopener noreferrer" aria-label={"View source on GitHub for " + project.name + " (opens in a new tab)"}>
+                            View source on GitHub
+                            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+                              <path d="M3 13L13 3M3 3H13V13" />
+                            </svg>
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </article>
                 </ProjectDisclosure>
